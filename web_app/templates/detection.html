@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — Live Color Detection{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Live Color Detection</h1>
+    <p>Real-time browser webcam capture with physical rectangular card detection & perspective correction</p>
+  </div>
+  <span id="cam-status-badge" class="badge">IDLE</span>
+</div>
+
+<div id="cam-error-box" class="alert-err" style="display:none;"></div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 class="card-title">Webcam Controls & Feed</h3>
+    <div class="btn-row">
+      <button id="btn-cam-start" class="btn btn-success">Start Camera</button>
+      <button id="btn-cam-snap" class="btn btn-primary" disabled>Capture & Analyze</button>
+      <button id="btn-cam-stop" class="btn btn-danger" disabled>Stop Camera</button>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:10px;">
+      <input type="checkbox" id="chk-cam-stream"> Enable Live Auto-Stream
+    </label>
+    <video id="webcam-video" class="media-frame" autoplay playsinline muted></video>
+    <canvas id="webcam-canvas" style="display:none;"></canvas>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+      <div>
+        <label class="field-label">Detection Mode</label>
+        <select id="det-mode">
+          <option value="automatic">Automatic Card Detection</option>
+          <option value="manual">Manual ROI Box</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Recognition Algorithm</label>
+        <select id="det-algo">
+          <option value="combined">Combined (LAB + HSV + RGB)</option>
+          <option value="lab">CIELAB Delta E 2000</option>
+          <option value="hsv">Circular HSV</option>
+          <option value="rgb">RGB Euclidean</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Extraction Method</label>
+        <select id="det-extract">
+          <option value="robust_median">Robust Median (Shadow Safe)</option>
+          <option value="kmeans">K-Means Dominant Cluster</option>
+          <option value="median">Median RGB</option>
+          <option value="mean">Mean RGB</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Min Card Area (px²)</label>
+        <input type="number" id="det-min-area" value="3000" min="500" max="30000" step="250">
+      </div>
+    </div>
+
+    <label class="field-label">Edge Sensitivity</label>
+    <input type="range" id="det-sensitivity" min="0.1" max="1.0" step="0.05" value="0.55">
+
+    <div style="display:flex; gap:18px; margin-top:10px; font-size:13px;">
+      <label><input type="checkbox" id="det-show-boxes" checked> Show Bounding Boxes</label>
+      <label><input type="checkbox" id="det-show-info" checked> Show Color Info</label>
+    </div>
+
+    <div id="roi-controls-panel" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid #24324d;">
+      <div style="font-size:12px; color:#38bdf8; font-weight:600;">Manual ROI Coordinates (0.0 – 1.0)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div><label class="field-label">X</label><input type="range" id="roi-x" min="0" max="0.8" step="0.02" value="0.30"></div>
+        <div><label class="field-label">Y</label><input type="range" id="roi-y" min="0" max="0.8" step="0.02" value="0.30"></div>
+        <div><label class="field-label">Width</label><input type="range" id="roi-w" min="0.1" max="0.9" step="0.02" value="0.40"></div>
+        <div><label class="field-label">Height</label><input type="range" id="roi-h" min="0.1" max="0.9" step="0.02" value="0.40"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <div class="card">
+      <h3 class="card-title">Processed Output & Warped Card ROI</h3>
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+        <img id="live-annotated-img" class="media-frame" alt="Processed preview">
+        <img id="live-warped-img" class="media-frame" alt="Warped card ROI">
+      </div>
+    </div>
+    <div class="card" id="live-result-panel">
+      <p style="color:#94a3b8; margin:0;">Start camera and click <b>Capture & Analyze</b> (or enable Live Auto-Stream) to inspect color metrics.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

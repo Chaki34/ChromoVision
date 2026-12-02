@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — About Project{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>About ChromoVision</h1>
+    <p>Traditional Computer Vision & Perceptual Colorimetry Architecture</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 class="card-title">Computer Vision Pipeline</h3>
+    <ol style="line-height:1.8; font-size:14px; color:#cbd5e1; padding-left:18px;">
+      <li><b>Image Acquisition:</b> Browser WebRTC webcam stream, uploaded files, or sample test cards.</li>
+      <li><b>Preprocessing:</b> Aspect-preserving resize, bilateral edge-preserving denoising, BGR/RGB/HSV/CIELAB conversions.</li>
+      <li><b>Card Detection:</b> Multi-channel adaptive Canny edge detection, polygon rectangularity & solidity filtering, IoU deduplication, and 4-point perspective correction.</li>
+      <li><b>Color Extraction:</b> 20% border removal, adaptive CIELAB L* & specular glare filtering, and Robust Median / K-Means dominant clustering.</li>
+      <li><b>Color Recognition:</b> Independent RGB Euclidean, Circular HSV, CIELAB ΔE2000, and weighted Combined matching with an explicit <i>Unknown / Uncertain</i> gate.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3 class="card-title">Technology Stack & Benchmark Summary</h3>
+    <p style="font-size:14px; color:#cbd5e1;">
+      <b>Backend:</b> Python, OpenCV, NumPy, Scikit-image, Flask REST API<br>
+      <b>Frontend:</b> HTML5, CSS3 Dark Theme, Vanilla JavaScript, Chart.js
+    </p>
+    {% if eval_summary %}
+    <div class="metrics-grid">
+      <div class="metric-pill"><span>Benchmark Targets</span><strong>{{ eval_summary.total_card_targets_per_method }}</strong></div>
+      <div class="metric-pill"><span>Combined Accuracy</span><strong>{{ eval_summary.combined_accuracy_pct }}%</strong></div>
+      <div class="metric-pill"><span>Avg Latency</span><strong>{{ eval_summary.combined_avg_ms }} ms</strong></div>
+      <div class="metric-pill"><span>Throughput</span><strong>{{ eval_summary.combined_fps }} FPS</strong></div>
+    </div>
+    {% else %}
+    <p style="color:#94a3b8; font-size:13px;">Run Phase 9 evaluation in Colab to populate benchmark metrics.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

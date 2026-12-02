@@ -1,0 +1,113 @@
+case_id,condition,method,expected_label,predicted_label,card_detected,correct,delta_e_2000,similarity_score,processing_ms
+std_red,Standard Cards,rgb,Red,Red,True,True,0.0,100.0,78.42
+std_red,Standard Cards,hsv,Red,Red,True,True,0.0,100.0,82.67
+std_red,Standard Cards,lab,Red,Red,True,True,0.0,100.0,78.43
+std_red,Standard Cards,combined,Red,Red,True,True,0.0,100.0,78.32
+std_cobalt_blue,Standard Cards,rgb,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,78.43
+std_cobalt_blue,Standard Cards,hsv,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,77.96
+std_cobalt_blue,Standard Cards,lab,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,79.16
+std_cobalt_blue,Standard Cards,combined,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,78.68
+std_emerald,Standard Cards,rgb,Emerald,Emerald,True,True,0.0,100.0,78.1
+std_emerald,Standard Cards,hsv,Emerald,Emerald,True,True,0.0,100.0,95.05
+std_emerald,Standard Cards,lab,Emerald,Emerald,True,True,0.0,100.0,82.26
+std_emerald,Standard Cards,combined,Emerald,Emerald,True,True,0.0,100.0,78.33
+std_yellow,Standard Cards,rgb,Yellow,Yellow,True,True,0.0,100.0,77.81
+std_yellow,Standard Cards,hsv,Yellow,Yellow,True,True,0.0,100.0,80.18
+std_yellow,Standard Cards,lab,Yellow,Yellow,True,True,0.0,100.0,78.61
+std_yellow,Standard Cards,combined,Yellow,Yellow,True,True,0.0,100.0,78.08
+std_orange,Standard Cards,rgb,Orange,Orange,True,True,0.0,100.0,77.36
+std_orange,Standard Cards,hsv,Orange,Orange,True,True,0.0,100.0,77.07
+std_orange,Standard Cards,lab,Orange,Orange,True,True,0.0,100.0,76.92
+std_orange,Standard Cards,combined,Orange,Orange,True,True,0.0,100.0,77.71
+std_purple,Standard Cards,rgb,Purple,Purple,True,True,0.0,100.0,78.9
+std_purple,Standard Cards,hsv,Purple,Purple,True,True,0.0,100.0,83.94
+std_purple,Standard Cards,lab,Purple,Purple,True,True,0.0,100.0,102.3
+std_purple,Standard Cards,combined,Purple,Purple,True,True,0.0,100.0,83.05
+std_cyan,Standard Cards,rgb,Cyan,Cyan,True,True,0.0,100.0,85.08
+std_cyan,Standard Cards,hsv,Cyan,Cyan,True,True,0.0,100.0,79.55
+std_cyan,Standard Cards,lab,Cyan,Cyan,True,True,0.0,100.0,80.11
+std_cyan,Standard Cards,combined,Cyan,Cyan,True,True,0.0,100.0,78.58
+std_brown,Standard Cards,rgb,Brown,Brown,True,True,0.0,100.0,78.28
+std_brown,Standard Cards,hsv,Brown,Brown,True,True,0.0,100.0,77.59
+std_brown,Standard Cards,lab,Brown,Brown,True,True,0.0,100.0,77.85
+std_brown,Standard Cards,combined,Brown,Brown,True,True,0.0,100.0,78.46
+std_black,Standard Cards,rgb,Black,Black,True,True,0.0,100.0,79.36
+std_black,Standard Cards,hsv,Black,Black,True,True,0.0,100.0,79.46
+std_black,Standard Cards,lab,Black,Black,True,True,0.0,100.0,79.6
+std_black,Standard Cards,combined,Black,Black,True,True,0.0,100.0,99.71
+std_white,Standard Cards,rgb,White,White,True,True,0.0,100.0,77.05
+std_white,Standard Cards,hsv,White,White,True,True,0.0,100.0,77.0
+std_white,Standard Cards,lab,White,White,True,True,0.0,100.0,79.41
+std_white,Standard Cards,combined,White,White,True,True,0.0,100.0,77.19
+multi_3_cards_card1,Multiple Cards,rgb,Emerald,Emerald,True,True,0.0,100.0,27.75
+multi_3_cards_card2,Multiple Cards,rgb,Red,Red,True,True,0.0,100.0,27.75
+multi_3_cards_card3,Multiple Cards,rgb,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,27.75
+multi_3_cards_card1,Multiple Cards,hsv,Emerald,Emerald,True,True,0.0,100.0,28.24
+multi_3_cards_card2,Multiple Cards,hsv,Red,Red,True,True,0.0,100.0,28.24
+multi_3_cards_card3,Multiple Cards,hsv,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,28.24
+multi_3_cards_card1,Multiple Cards,lab,Emerald,Emerald,True,True,0.0,100.0,28.41
+multi_3_cards_card2,Multiple Cards,lab,Red,Red,True,True,0.0,100.0,28.41
+multi_3_cards_card3,Multiple Cards,lab,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,28.41
+multi_3_cards_card1,Multiple Cards,combined,Emerald,Emerald,True,True,0.0,100.0,28.17
+multi_3_cards_card2,Multiple Cards,combined,Red,Red,True,True,0.0,100.0,28.17
+multi_3_cards_card3,Multiple Cards,combined,Cobalt Blue,Cobalt Blue,True,True,0.0,100.0,28.17
+light_dim_green,Lighting Variation,rgb,Green,Dark Green,True,False,4.49,81.7,79.23
+light_dim_green,Lighting Variation,hsv,Green,Dark Green,True,False,4.49,83.7,85.0
+light_dim_green,Lighting Variation,lab,Green,Dark Green,True,False,4.49,77.9,80.47
+light_dim_green,Lighting Variation,combined,Green,Dark Green,True,False,4.49,75.9,88.23
+light_bright_coral,Lighting Variation,rgb,Coral,Salmon,True,False,7.77,78.5,86.34
+light_bright_coral,Lighting Variation,hsv,Coral,Coral,True,True,5.72,86.1,78.17
+light_bright_coral,Lighting Variation,lab,Coral,Coral,True,True,5.72,72.8,80.88
+light_bright_coral,Lighting Variation,combined,Coral,Coral,True,True,5.72,70.4,78.33
+light_warm_cast_blue,Lighting Variation,rgb,Royal Blue,Steel Blue,True,False,9.75,76.0,79.01
+light_warm_cast_blue,Lighting Variation,hsv,Royal Blue,Steel Blue,True,False,9.75,84.4,79.23
+light_warm_cast_blue,Lighting Variation,lab,Royal Blue,Royal Blue,True,True,5.54,73.5,78.46
+light_warm_cast_blue,Lighting Variation,combined,Royal Blue,Steel Blue,True,False,9.75,63.4,79.02
+dist_near_magenta,Camera Distance,rgb,Magenta,Magenta,True,True,0.0,100.0,79.63
+dist_near_magenta,Camera Distance,hsv,Magenta,Magenta,True,True,0.0,100.0,80.31
+dist_near_magenta,Camera Distance,lab,Magenta,Magenta,True,True,0.0,100.0,80.49
+dist_near_magenta,Camera Distance,combined,Magenta,Magenta,True,True,0.0,100.0,80.91
+dist_far_teal,Camera Distance,rgb,Teal,Teal,True,True,0.0,100.0,88.04
+dist_far_teal,Camera Distance,hsv,Teal,Teal,True,True,0.0,100.0,81.94
+dist_far_teal,Camera Distance,lab,Teal,Teal,True,True,0.0,100.0,77.82
+dist_far_teal,Camera Distance,combined,Teal,Teal,True,True,0.0,100.0,79.38
+tilt_neg28_amber,Tilted Cards,rgb,Amber,Amber,True,True,0.0,100.0,80.49
+tilt_neg28_amber,Tilted Cards,hsv,Amber,Amber,True,True,0.0,100.0,80.7
+tilt_neg28_amber,Tilted Cards,lab,Amber,Amber,True,True,0.0,100.0,79.32
+tilt_neg28_amber,Tilted Cards,combined,Amber,Amber,True,True,0.0,100.0,79.47
+tilt_pos35_violet,Tilted Cards,rgb,Violet,Violet,True,True,0.0,100.0,79.31
+tilt_pos35_violet,Tilted Cards,hsv,Violet,Violet,True,True,0.0,100.0,79.43
+tilt_pos35_violet,Tilted Cards,lab,Violet,Violet,True,True,0.0,100.0,79.47
+tilt_pos35_violet,Tilted Cards,combined,Violet,Violet,True,True,0.0,100.0,79.84
+shade_crimson,Similar Shades,rgb,Crimson,Crimson,True,True,0.0,100.0,81.76
+shade_crimson,Similar Shades,hsv,Crimson,Crimson,True,True,0.0,100.0,92.25
+shade_crimson,Similar Shades,lab,Crimson,Crimson,True,True,0.0,100.0,79.52
+shade_crimson,Similar Shades,combined,Crimson,Crimson,True,True,0.0,100.0,80.9
+shade_scarlet,Similar Shades,rgb,Scarlet,Scarlet,True,True,0.0,100.0,78.76
+shade_scarlet,Similar Shades,hsv,Scarlet,Scarlet,True,True,0.0,100.0,79.46
+shade_scarlet,Similar Shades,lab,Scarlet,Scarlet,True,True,0.0,100.0,78.4
+shade_scarlet,Similar Shades,combined,Scarlet,Scarlet,True,True,0.0,100.0,78.55
+shade_navy_blue,Similar Shades,rgb,Navy Blue,Navy Blue,True,True,0.0,100.0,78.89
+shade_navy_blue,Similar Shades,hsv,Navy Blue,Navy Blue,True,True,0.0,100.0,79.01
+shade_navy_blue,Similar Shades,lab,Navy Blue,Navy Blue,True,True,0.0,100.0,79.27
+shade_navy_blue,Similar Shades,combined,Navy Blue,Navy Blue,True,True,0.0,100.0,84.72
+shade_sky_blue,Similar Shades,rgb,Sky Blue,Sky Blue,True,True,0.0,100.0,80.96
+shade_sky_blue,Similar Shades,hsv,Sky Blue,Sky Blue,True,True,0.0,100.0,81.2
+shade_sky_blue,Similar Shades,lab,Sky Blue,Sky Blue,True,True,0.0,100.0,93.27
+shade_sky_blue,Similar Shades,combined,Sky Blue,Sky Blue,True,True,0.0,100.0,82.18
+shade_forest_green,Similar Shades,rgb,Forest Green,Forest Green,True,True,0.0,100.0,78.54
+shade_forest_green,Similar Shades,hsv,Forest Green,Forest Green,True,True,0.0,100.0,81.4
+shade_forest_green,Similar Shades,lab,Forest Green,Forest Green,True,True,0.0,100.0,78.77
+shade_forest_green,Similar Shades,combined,Forest Green,Forest Green,True,True,0.0,100.0,80.0
+shade_lime_green,Similar Shades,rgb,Lime Green,Lime Green,True,True,0.0,100.0,78.96
+shade_lime_green,Similar Shades,hsv,Lime Green,Lime Green,True,True,0.0,100.0,79.26
+shade_lime_green,Similar Shades,lab,Lime Green,Lime Green,True,True,0.0,100.0,79.09
+shade_lime_green,Similar Shades,combined,Lime Green,Lime Green,True,True,0.0,100.0,79.78
+shadow_emerald,Shadows & Reflections,rgb,Emerald,Emerald,True,True,0.0,100.0,80.02
+shadow_emerald,Shadows & Reflections,hsv,Emerald,Emerald,True,True,0.0,100.0,82.83
+shadow_emerald,Shadows & Reflections,lab,Emerald,Emerald,True,True,0.0,100.0,78.82
+shadow_emerald,Shadows & Reflections,combined,Emerald,Emerald,True,True,0.0,100.0,93.34
+glare_yellow,Shadows & Reflections,rgb,Yellow,Yellow,True,True,0.0,100.0,80.61
+glare_yellow,Shadows & Reflections,hsv,Yellow,Yellow,True,True,0.0,100.0,78.53
+glare_yellow,Shadows & Reflections,lab,Yellow,Yellow,True,True,0.0,100.0,78.69
+glare_yellow,Shadows & Reflections,combined,Yellow,Yellow,True,True,0.0,100.0,77.96

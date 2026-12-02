@@ -1,0 +1,16 @@
+{
+  "total_scenarios": 26,
+  "total_card_targets_per_method": 28,
+  "combined_correct": 26,
+  "combined_incorrect": 2,
+  "combined_accuracy_pct": 92.86,
+  "combined_avg_ms": 75.54,
+  "combined_fps": 13.2,
+  "limitations": [
+    "1. Ambient Color Casts: Strong colored lighting (e.g., warm tungsten/neon) shifts raw RGB/LAB coordinates because automatic white-balance constancy is not calibrated against a known white patch.",
+    "2. Extreme Under/Over-Exposure: Severe darkening or clipping alters lightness (L*) and saturation, potentially shifting dark/light shades into neighboring categories or triggering Unknown / Uncertain.",
+    "3. Close Shade Ambiguity: Very close reference colors (e.g., Red vs. Scarlet or Royal Blue vs. Cobalt Blue) lie within small Delta E margins and can swap under camera sensor noise.",
+    "4. Background & Border Contrast: A white or beige card placed directly on a white desk with minimal edge contrast may fail contour detection unless Manual ROI mode is used.",
+    "5. Specular Glare Saturation: Glossy laminated cards under direct overhead glare can wash out central pixels if glare covers >70% of the card surface."
+  ]
+}

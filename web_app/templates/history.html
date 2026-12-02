@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — Detection History{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Detection History</h1>
+    <p>Session log of recognized cards, color coordinates, Delta E distances, and processing latency</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-warning" href="/api/export_csv">Export CSV</a>
+    <button id="btn-clear-history" class="btn btn-danger">Clear History</button>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+  <h3 class="card-title">Color Frequency Distribution</h3>
+  <canvas id="history-freq-chart" height="90"></canvas>
+</div>
+
+<div class="card">
+  <h3 class="card-title">Logged Detections</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Source</th>
+          <th>Method</th>
+          <th>Color Name</th>
+          <th>RGB</th>
+          <th>HEX</th>
+          <th>ΔE2000 (Sim.)</th>
+          <th>Latency</th>
+        </tr>
+      </thead>
+      <tbody id="history-table-body"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

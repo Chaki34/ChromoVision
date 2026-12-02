@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — Color Explorer{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Color Explorer</h1>
+    <p>Browse all 68 predefined reference colors and test real-time RGB / HEX / CIELAB matching</p>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+  <h3 class="card-title">Interactive Color Lookup & Filter</h3>
+  <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; align-items:end;">
+    <div>
+      <label class="field-label">Search by Name or HEX</label>
+      <input type="text" id="explorer-search" placeholder="e.g. Emerald, #1E90FF, Crimson...">
+    </div>
+    <div>
+      <label class="field-label">Filter by Color Family</label>
+      <select id="explorer-family"></select>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input type="color" id="lookup-color-picker" value="#1955c3" style="height:38px; width:56px; border:none; background:none; cursor:pointer;">
+      <button id="btn-lookup-color" class="btn btn-primary" style="flex:1;">Match Color</button>
+    </div>
+  </div>
+  <div id="lookup-result" style="margin-top:12px; font-size:13px; color:#38bdf8;"></div>
+</div>
+
+<div id="explorer-grid" class="explorer-grid"></div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — Image Upload & Analysis{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Image Upload & Analysis</h1>
+    <p>Upload physical color card photos or test built-in sample cards</p>
+  </div>
+</div>
+
+<div id="upload-error-box" class="alert-err" style="display:none;"></div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 class="card-title">Select Image Source</h3>
+    <div id="upload-dropzone" class="dropzone">
+      <strong>Drag & Drop an image here</strong> or click to browse (JPG, PNG, WEBP)
+      <div id="upload-filename" style="margin-top:8px; color:#38bdf8; font-size:13px;">No file selected</div>
+      <input type="file" id="upload-file-input" accept=".jpg,.jpeg,.png,.bmp,.webp" style="display:none;">
+    </div>
+
+    <div class="btn-row" style="margin-top:14px;">
+      <button id="btn-analyze-upload" class="btn btn-primary">Analyze Uploaded Image</button>
+    </div>
+
+    <hr style="border-color:#24324d; margin:16px 0;">
+
+    <label class="field-label">Or Choose a Built-In Sample Image</label>
+    <div style="display:flex; gap:10px;">
+      <select id="sample-select">
+        {% for s in samples %}
+        <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button id="btn-load-sample" class="btn btn-success" style="white-space:nowrap;">Analyze Sample</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+      <div>
+        <label class="field-label">Detection Mode</label>
+        <select id="up-mode">
+          <option value="automatic">Automatic Card Detection</option>
+          <option value="manual">Manual Central ROI</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Recognition Algorithm</label>
+        <select id="up-algo">
+          <option value="combined">Combined (LAB + HSV + RGB)</option>
+          <option value="lab">CIELAB Delta E 2000</option>
+          <option value="hsv">Circular HSV</option>
+          <option value="rgb">RGB Euclidean</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Extraction Method</label>
+        <select id="up-extract">
+          <option value="robust_median">Robust Median</option>
+          <option value="kmeans">K-Means Clustering</option>
+          <option value="median">Median RGB</option>
+          <option value="mean">Mean RGB</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Min Card Area (px²)</label>
+        <input type="number" id="up-min-area" value="3000" min="500" max="30000" step="250">
+      </div>
+    </div>
+    <label class="field-label">Edge Sensitivity</label>
+    <input type="range" id="up-sensitivity" min="0.1" max="1.0" step="0.05" value="0.55">
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <div class="card">
+      <h3 class="card-title">Detected Card & Perspective-Corrected ROI</h3>
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+        <img id="upload-annotated-img" class="media-frame" alt="Annotated output">
+        <img id="upload-warped-img" class="media-frame" alt="Warped card ROI">
+      </div>
+    </div>
+    <div class="card" id="upload-result-panel">
+      <p style="color:#94a3b8; margin:0;">Analysis metrics will appear here.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

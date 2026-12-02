@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ChromoVision{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="{{ active_page }}">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">CV</div>
+      <div>
+        <div class="brand-title">ChromoVision</div>
+        <div class="brand-sub">Color Recognition CV</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="/">Home Dashboard</a>
+      <a class="nav-link {% if active_page == 'detection' %}active{% endif %}" href="/detection">Live Detection</a>
+      <a class="nav-link {% if active_page == 'upload' %}active{% endif %}" href="/upload">Image Upload</a>
+      <a class="nav-link {% if active_page == 'explorer' %}active{% endif %}" href="/explorer">Color Explorer</a>
+      <a class="nav-link {% if active_page == 'history' %}active{% endif %}" href="/history">Detection History</a>
+      <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="/about">About Project</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>OpenCV + CIELAB Engine<br>
+      <span>68 Reference Colors</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

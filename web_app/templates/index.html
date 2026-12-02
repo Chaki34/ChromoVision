@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}ChromoVision — Home Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>ChromoVision Dashboard</h1>
+    <p>Intelligent Physical Color Card Detection & Perceptual Recognition System</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/detection">Open Live Camera</a>
+    <a class="btn btn-success" href="/upload">Analyze Image</a>
+  </div>
+</div>
+
+<div class="grid-4">
+  <div class="card">
+    <div class="kpi-label">Total Detections</div>
+    <div class="kpi-value" id="stat-total-detections">0</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Unique Colors Seen</div>
+    <div class="kpi-value" id="stat-unique-colors">0</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Avg Throughput</div>
+    <div class="kpi-value" id="stat-avg-fps">0 FPS</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Color Database</div>
+    <div class="kpi-value" id="stat-db-count">68</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 class="card-title">Detected Color Frequency</h3>
+    <canvas id="home-freq-chart" height="170"></canvas>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Recent Detections <a href="/history" style="font-size:12px; color:#94a3b8;">View All</a></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Color</th><th>HEX</th><th>Similarity</th><th>Latency</th></tr>
+        </thead>
+        <tbody id="home-recent-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
